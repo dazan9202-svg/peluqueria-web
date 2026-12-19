@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peluquería | Belleza y Elegancia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">MI PELUQUERÍA</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Realza tu belleza</h1>
+        <p>Un espacio creado para ti, tu estilo y tu belleza.</p>
+        <a href="#contacto" class="boton">Reserva tu cita</a>
+    </section>
+
+    <section id="nosotros">
+        <h2>Sobre nosotros</h2>
+        <p>Un lugar donde la belleza y la elegancia se encuentran.</p>
+    </section>
+
+    <section id="servicios">
+        <h2>Nuestros servicios</h2>
+    </section>
+
+    <section id="galeria">
+    <h2>Nuestros trabajos</h2>
+    <p>Conoce algunos de nuestros resultados.</p>
+
+<div class="galeria-grid">
+    <img src="images/1.jpeg" alt="Trabajo de peluquería 1">
+    <img src="images/2.jpeg" alt="Trabajo de peluquería 2">
+    <img src="images/3.jpeg" alt="Trabajo de peluquería 3">
+    <img src="images/4.jpeg" alt="Trabajo de peluquería 4">
+    <img src="images/5.jpeg" alt="Trabajo de peluquería 5">
+    <img src="images/6.jpeg" alt="Trabajo de peluquería 6">
+    <img src="images/7.jpeg" alt="Trabajo de peluquería 7">
+    <img src="images/8.jpeg" alt="Trabajo de peluquería 8">
+    <img src="images/9.jpeg" alt="Trabajo de peluquería 9">
+    <img src="images/10.jpeg" alt="Trabajo de peluquería 9">
+</div>
+
+    <section id="contacto">
+
+<section id="reservas">
+    <h2>Agenda tu cita</h2>
+    <p>Elige el día y horario que prefieras.</p>
+
+    <div class="reservas-container">
+
+    <label>❄ Selecciona el día de tu cita</label>
+
+<div id="calendario" class="calendario">
+</div>
+
+
+        <label>Selecciona un horario:</label>
+        <div id="horarios" class="horarios-grid">
+            <!-- Los horarios aparecerán aquí -->
+        </div>
+
+        <form id="form-reserva">
+
+            <label for="nombre">Tu nombre:</label>
+            <input type="text" id="nombre"
+                   placeholder="Escribe tu nombre" required>
+
+            <label for="telefono">Tu WhatsApp:</label>
+            <input type="tel" id="telefono"
+                   placeholder="Tu número de celular" required>
+
+            <label for="servicio">Servicio:</label>
+            <select id="servicio" required>
+                <option value="">Selecciona un servicio</option>
+                <option>Corte de cabello</option>
+                <option>Tinte</option>
+                <option>Peinado</option>
+                <option>Manicure</option>
+                <option>Tratamiento capilar</option>
+                <option>Otro</option>
+            </select>
+
+            <button type="submit">Confirmar cita</button>
+
+        </form>
+    </div>
+</section>
+
