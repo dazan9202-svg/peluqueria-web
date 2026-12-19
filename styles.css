@@ -583,3 +583,35 @@ section h2 {
         animation-duration: .01ms !important;
     }
 }
+/* PRUEBA Y CORRECCIÓN DEL CALENDARIO */
+
+.calendario {
+    display: block !important;
+    width: 100%;
+    min-height: 300px;
+    padding: 20px;
+    background: #fff0f5;
+    border: 1px solid #e8c4d2;
+    border-radius: 18px;
+}
+
+.calendario-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendario-dias {
+    display: grid !important;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.dia-semana,
+.dia-calendario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+}
