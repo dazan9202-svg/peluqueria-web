@@ -1,101 +1,131 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peluquería | Belleza y Elegancia</title>
+    <meta name="theme-color" content="#f8f5ef">
+    <meta name="description" content="Un espacio de belleza, estilo y cuidado personal. Reserva tu cita.">
+    <title>Mi Peluquería | Belleza y elegancia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+<link rel="stylesheet" href="styles.css">
 <body>
 
-    <header>
-        <div class="logo">MI PELUQUERÍA</div>
+    <header class="site-header">
+        <a class="logo" href="#inicio" aria-label="Ir al inicio">MI <span>PELUQUERÍA</span></a>
 
-        <nav>
+        <nav aria-label="Navegación principal">
             <a href="#inicio">Inicio</a>
             <a href="#nosotros">Nosotros</a>
             <a href="#servicios">Servicios</a>
             <a href="#galeria">Galería</a>
+            <a href="#reservas">Reservas</a>
             <a href="#contacto">Contacto</a>
         </nav>
     </header>
 
-    <section id="inicio" class="hero">
-        <h1>Realza tu belleza</h1>
-        <p>Un espacio creado para ti, tu estilo y tu belleza.</p>
-        <a href="#contacto" class="boton">Reserva tu cita</a>
-    </section>
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <p class="eyebrow">BELLEZA · ESTILO · BIENESTAR</p>
+                <h1>Tu belleza,<br><em>nuestro arte.</em></h1>
+                <p class="hero-description">Un espacio creado para consentirte, renovar tu estilo y resaltar lo mejor de ti.</p>
+                <a href="#reservas" class="boton">Reserva tu cita <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-note">UN MOMENTO SOLO PARA TI</div>
+        </section>
 
-    <section id="nosotros">
-        <h2>Sobre nosotros</h2>
-        <p>Un lugar donde la belleza y la elegancia se encuentran.</p>
-    </section>
+        <section id="nosotros" class="about section-shell">
+            <div class="section-kicker">BIENVENIDA</div>
+            <h2>La belleza está en<br><em>cada detalle.</em></h2>
+            <div class="about-copy">
+                <p>Creemos que cada persona tiene una belleza única. Por eso cuidamos cada detalle para que disfrutes una experiencia especial, te sientas cómoda y salgas renovada.</p>
+            </div>
+            <div class="gold-line"></div>
+        </section>
 
-    <section id="servicios">
-        <h2>Nuestros servicios</h2>
-    </section>
+        <section id="servicios" class="services section-shell">
+            <div class="section-kicker">LO QUE HACEMOS</div>
+            <h2>Nuestros <em>servicios</em></h2>
+            <p class="section-intro">Un cuidado especial para cada versión de ti.</p>
+            <!-- Tu script.js puede insertar aquí las tarjetas .servicio-card -->
+            <div class="servicios-container"></div>
+        </section>
 
-    <section id="galeria">
-    <h2>Nuestros trabajos</h2>
-    <p>Conoce algunos de nuestros resultados.</p>
+        <section id="galeria" class="gallery section-shell">
+            <div class="section-kicker">NUESTRO TRABAJO</div>
+            <h2>Inspiración en <em>cada look.</em></h2>
+            <p class="section-intro">Conoce algunos de nuestros resultados.</p>
+            <div class="galeria-grid">
+                <img src="images/1.jpeg" alt="Trabajo de peluquería 1" loading="lazy">
+                <img src="images/2.jpeg" alt="Trabajo de peluquería 2" loading="lazy">
+                <img src="images/3.jpeg" alt="Trabajo de peluquería 3" loading="lazy">
+                <img src="images/4.jpeg" alt="Trabajo de peluquería 4" loading="lazy">
+                <img src="images/5.jpeg" alt="Trabajo de peluquería 5" loading="lazy">
+                <img src="images/6.jpeg" alt="Trabajo de peluquería 6" loading="lazy">
+                <img src="images/7.jpeg" alt="Trabajo de peluquería 7" loading="lazy">
+                <img src="images/8.jpeg" alt="Trabajo de peluquería 8" loading="lazy">
+                <img src="images/9.jpeg" alt="Trabajo de peluquería 9" loading="lazy">
+                <img src="images/10.jpeg" alt="Trabajo de peluquería 10" loading="lazy">
+            </div>
+        </section>
 
-<div class="galeria-grid">
-    <img src="images/1.jpeg" alt="Trabajo de peluquería 1">
-    <img src="images/2.jpeg" alt="Trabajo de peluquería 2">
-    <img src="images/3.jpeg" alt="Trabajo de peluquería 3">
-    <img src="images/4.jpeg" alt="Trabajo de peluquería 4">
-    <img src="images/5.jpeg" alt="Trabajo de peluquería 5">
-    <img src="images/6.jpeg" alt="Trabajo de peluquería 6">
-    <img src="images/7.jpeg" alt="Trabajo de peluquería 7">
-    <img src="images/8.jpeg" alt="Trabajo de peluquería 8">
-    <img src="images/9.jpeg" alt="Trabajo de peluquería 9">
-    <img src="images/10.jpeg" alt="Trabajo de peluquería 9">
-</div>
+        <section id="reservas" class="booking section-shell">
+            <div class="section-kicker">AGENDA TU MOMENTO</div>
+            <h2>Reserva tu <em>cita.</em></h2>
+            <p class="section-intro">Elige el día y horario que prefieras. Será un gusto atenderte.</p>
 
-    <section id="contacto">
+            <div class="reservas-container">
+                <label class="booking-label">Selecciona el día de tu cita</label>
+                <div id="calendario" class="calendario"></div>
 
-<section id="reservas">
-    <h2>Agenda tu cita</h2>
-    <p>Elige el día y horario que prefieras.</p>
+                <label class="booking-label" for="horarios">Selecciona un horario</label>
+                <div id="horarios" class="horarios-grid">
+                    <!-- Los horarios aparecerán aquí -->
+                </div>
 
-    <div class="reservas-container">
+                <form id="form-reserva">
+                    <label class="booking-label" for="nombre">Tu nombre</label>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
 
-    <label>❄ Selecciona el día de tu cita</label>
+                    <label class="booking-label" for="telefono">Tu WhatsApp</label>
+                    <input type="tel" id="telefono" placeholder="Tu número de celular" required>
 
-<div id="calendario" class="calendario">
-</div>
+                    <label class="booking-label" for="servicio">Servicio</label>
+                    <select id="servicio" required>
+                        <option value="">Selecciona un servicio</option>
+                        <option>Corte de cabello</option>
+                        <option>Tinte</option>
+                        <option>Peinado</option>
+                        <option>Manicure</option>
+                        <option>Tratamiento capilar</option>
+                        <option>Otro</option>
+                    </select>
 
+                    <button type="submit" class="booking-submit">Confirmar cita <span aria-hidden="true">↗</span></button>
+                </form>
+            </div>
+            <p class="booking-footnote">Tu momento de cuidado empieza aquí.</p>
+        </section>
 
-        <label>Selecciona un horario:</label>
-        <div id="horarios" class="horarios-grid">
-            <!-- Los horarios aparecerán aquí -->
-        </div>
+        <section id="contacto" class="contact section-shell">
+            <div class="section-kicker">ESTAMOS PARA TI</div>
+            <h2>Hablemos de <em>tu próximo look.</em></h2>
+            <p>¿Tienes alguna pregunta? Escríbenos o agenda tu próxima visita.</p>
+            <a href="#reservas" class="boton boton-light">Agendar una cita <span aria-hidden="true">↗</span></a>
+        </section>
+    </main>
 
-        <form id="form-reserva">
+    <footer class="site-footer">
+        <a class="footer-logo" href="#inicio">MI PELUQUERÍA</a>
+        <p>Un espacio para sentirte y verte increíble.</p>
+        <small>© <span id="year"></span> Mi Peluquería. Todos los derechos reservados.</small>
+    </footer>
 
-            <label for="nombre">Tu nombre:</label>
-            <input type="text" id="nombre"
-                   placeholder="Escribe tu nombre" required>
-
-            <label for="telefono">Tu WhatsApp:</label>
-            <input type="tel" id="telefono"
-                   placeholder="Tu número de celular" required>
-
-            <label for="servicio">Servicio:</label>
-            <select id="servicio" required>
-                <option value="">Selecciona un servicio</option>
-                <option>Corte de cabello</option>
-                <option>Tinte</option>
-                <option>Peinado</option>
-                <option>Manicure</option>
-                <option>Tratamiento capilar</option>
-                <option>Otro</option>
-            </select>
-
-            <button type="submit">Confirmar cita</button>
-
-        </form>
-    </div>
-</section>
-
+    <script src="script.js"></script>
+</body>
+</html>

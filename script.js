@@ -1,5 +1,7 @@
 
-
+// =====================================
+// SERVICIOS
+// =====================================
 
 const servicios = [
     {
@@ -34,47 +36,48 @@ const servicios = [
     }
 ];
 
+const contenedorServicios = document.querySelector(".servicios-container");
+
+if (contenedorServicios) {
+    contenedorServicios.innerHTML = "";
+
+    servicios.forEach(servicio => {
+        const tarjeta = document.createElement("div");
+        tarjeta.classList.add("servicio-card");
+
+        tarjeta.innerHTML = `
+            <h3>${servicio.nombre}</h3>
+            <p>${servicio.descripcion}</p>
+            <span>${servicio.precio}</span>
+        `;
+
+        contenedorServicios.appendChild(tarjeta);
+    });
+}
 
 
-const contenedor = document.getElementById("servicios");
+// =====================================
+// AÑO DEL PIE DE PÁGINA
+// =====================================
 
-const titulo = contenedor.querySelector("h2");
+const year = document.getElementById("year");
 
-const tarjetas = document.createElement("div");
-tarjetas.classList.add("servicios-container");
-
-servicios.forEach(servicio => {
-
-    const tarjeta = document.createElement("div");
-    tarjeta.classList.add("servicio-card");
-
-    tarjeta.innerHTML = `
-        <h3>${servicio.nombre}</h3>
-        <p>${servicio.descripcion}</p>
-        <span>${servicio.precio}</span>
-    `;
-
-    tarjetas.appendChild(tarjeta);
-});
-
-contenedor.appendChild(tarjetas);
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
 
 
-
-document.querySelector("footer p").textContent =
-    `© ${new Date().getFullYear()} Peluquería. Todos los derechos reservados.`;
-
-// =================================
+// =====================================
 // SISTEMA DE RESERVAS
-// =================================
+// =====================================
 
 const fechaInput = document.getElementById("fecha");
+const calendario = document.getElementById("calendario");
 const horariosContainer = document.getElementById("horarios");
 const formularioReserva = document.getElementById("form-reserva");
 
 let horarioSeleccionado = "";
 
-// Horarios de atención
 const horariosDisponibles = [
     "9:00 AM",
     "10:00 AM",
@@ -85,19 +88,13 @@ const horariosDisponibles = [
     "5:00 PM"
 ];
 
-// Evitar fechas anteriores a hoy
 const hoy = new Date();
+
 const fechaHoy = [
     hoy.getFullYear(),
     String(hoy.getMonth() + 1).padStart(2, "0"),
     String(hoy.getDate()).padStart(2, "0")
 ].join("-");
-
-fechaInput.min = fechaHoy;
-
-// CALENDARIO PERSONALIZADO ROSA ❄️
-
-const calendario = document.getElementById("calendario");
 
 let mesActual = hoy.getMonth();
 let anioActual = hoy.getFullYear();
@@ -108,24 +105,34 @@ const nombresMeses = [
     "Septiembre", "Octubre", "Noviembre", "Diciembre"
 ];
 
+
+// =====================================
+// DIBUJAR CALENDARIO
+// =====================================
+
 function dibujarCalendario() {
+
+    if (!calendario || !fechaInput) return;
 
     const primerDia = new Date(anioActual, mesActual, 1);
     const ultimoDia = new Date(anioActual, mesActual + 1, 0);
 
-    // Ajustar para que la semana empiece en lunes
-    let espacios = (primerDia.getDay() + 6) % 7;
+    // La semana comienza en lunes
+    const espacios = (primerDia.getDay() + 6) % 7;
 
     let html = `
         <div class="calendario-cabecera">
             <button type="button" id="mes-anterior">❮</button>
-            <h3>❄ ${nombresMeses[mesActual]} ${anioActual} ❄</h3>
+
+            <h3>${nombresMeses[mesActual]} ${anioActual}</h3>
+
             <button type="button" id="mes-siguiente">❯</button>
         </div>
 
         <div class="calendario-dias">
-            ${["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"]
-                .map(d => `<div class="dia-semana">${d}</div>`)
+
+            ${["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
+                .map(dia => `<div class="dia-semana">${dia}</div>`)
                 .join("")}
     `;
 
@@ -134,8 +141,6 @@ function dibujarCalendario() {
     }
 
     for (let dia = 1; dia <= ultimoDia.getDate(); dia++) {
-
-        const fecha = new Date(anioActual, mesActual, dia);
 
         const valorFecha = [
             anioActual,
@@ -164,8 +169,16 @@ function dibujarCalendario() {
 
     calendario.innerHTML = html;
 
+
+    // MES ANTERIOR
     document.getElementById("mes-anterior").addEventListener("click", () => {
-        if (mesActual === hoy.getMonth() && anioActual === hoy.getFullYear()) return;
+
+        if (
+            mesActual === hoy.getMonth() &&
+            anioActual === hoy.getFullYear()
+        ) {
+            return;
+        }
 
         mesActual--;
 
@@ -177,7 +190,10 @@ function dibujarCalendario() {
         dibujarCalendario();
     });
 
+
+    // MES SIGUIENTE
     document.getElementById("mes-siguiente").addEventListener("click", () => {
+
         mesActual++;
 
         if (mesActual > 11) {
@@ -188,6 +204,8 @@ function dibujarCalendario() {
         dibujarCalendario();
     });
 
+
+    // SELECCIONAR DÍA
     calendario.querySelectorAll(".dia-calendario:not(:disabled)")
         .forEach(boton => {
 
@@ -195,18 +213,22 @@ function dibujarCalendario() {
 
                 fechaInput.value = boton.dataset.fecha;
 
+                horarioSeleccionado = "";
+
                 dibujarCalendario();
                 mostrarHorarios();
             });
         });
 }
 
-// Dibujar calendario al abrir la página
-dibujarCalendario();
 
+// =====================================
+// MOSTRAR HORARIOS
+// =====================================
 
-// Crear los botones de horarios
 function mostrarHorarios() {
+
+    if (!horariosContainer) return;
 
     horariosContainer.innerHTML = "";
     horarioSeleccionado = "";
@@ -233,34 +255,51 @@ function mostrarHorarios() {
     });
 }
 
-// Mostrar horarios cuando se elige una fecha
-fechaInput.addEventListener("change", mostrarHorarios);
 
-// Confirmar formulario (prueba visual)
-formularioReserva.addEventListener("submit", function(e) {
+// =====================================
+// CONFIRMAR RESERVA
+// =====================================
 
-    e.preventDefault();
+if (formularioReserva) {
 
-    if (!fechaInput.value) {
-        alert("Selecciona una fecha.");
-        return;
-    }
+    formularioReserva.addEventListener("submit", function(e) {
 
-    if (!horarioSeleccionado) {
-        alert("Selecciona un horario.");
-        return;
-    }
+        e.preventDefault();
 
-    const nombre = document.getElementById("nombre").value;
-    const telefono = document.getElementById("telefono").value;
-    const servicio = document.getElementById("servicio").value;
+        if (!fechaInput.value) {
+            alert("Por favor, selecciona una fecha.");
+            return;
+        }
 
-    alert(
-        "¡Datos de la cita listos!\n\n" +
-        "Nombre: " + nombre +
-        "\nTeléfono: " + telefono +
-        "\nServicio: " + servicio +
-        "\nFecha: " + fechaInput.value +
-        "\nHora: " + horarioSeleccionado
-    );
-});
+        if (!horarioSeleccionado) {
+            alert("Por favor, selecciona un horario.");
+            return;
+        }
+
+        const nombre = document.getElementById("nombre").value.trim();
+        const telefono = document.getElementById("telefono").value.trim();
+        const servicio = document.getElementById("servicio").value;
+
+        if (!nombre || !telefono || !servicio) {
+            alert("Completa todos los campos.");
+            return;
+        }
+
+        alert(
+            "¡Solicitud de reserva preparada!\n\n" +
+            "Nombre: " + nombre +
+            "\nTeléfono: " + telefono +
+            "\nServicio: " + servicio +
+            "\nFecha: " + fechaInput.value +
+            "\nHora: " + horarioSeleccionado
+        );
+
+    });
+}
+
+
+// =====================================
+// INICIAR CALENDARIO
+// =====================================
+
+dibujarCalendario();
